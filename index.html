@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iberia: 350 million years of Portugal and Spain</title>
+<meta name="description" content="An illustrated, interactive timeline of Portugal and Spain, from the making of Pangaea to today, with maps, pictures and the links between events.">
+<meta name="theme-color" content="#0d1a42">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%231f3f9a'/%3E%3Cpath d='M8 2l6 6-6 6-6-6z' fill='%23f4c430'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ibarra.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#timeline">Skip to the timeline</a>
+
+<header class="hero" id="top">
+  <div class="hero-text">
+    <h1>Iberia</h1>
+    <p class="lede">Portugal and Spain, side by side, across 350 million years.</p>
+    <p class="hero-note">The yellow shape is the land that became the peninsula. Follow it from the middle of Pangaea to the edge of Europe.</p>
+    <a class="start" href="#timeline">Start the timeline</a>
+  </div>
+  <div class="hero-globe">
+    <canvas id="heroGlobe" role="img" aria-label="Globe showing the continents moving over the last 350 million years, with Iberia in yellow"></canvas>
+    <div class="clock">
+      <button id="play" type="button" aria-label="Pause the globe"></button>
+      <input id="age" type="range" min="0" max="350" step="1" value="0" aria-label="Millions of years ago">
+      <output id="ageText" for="age"></output>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Timeline controls">
+  <a class="brand" href="#top">Iberia</a>
+  <label class="search"><span class="vh">Search events</span><input id="q" type="search" placeholder="Search events, places, people"></label>
+  <div class="seg" role="group" aria-label="Show">
+    <button type="button" data-track="all" aria-pressed="true">All</button>
+    <button type="button" data-track="portugal" aria-pressed="false">Portugal</button>
+    <button type="button" data-track="shared" aria-pressed="false">Shared</button>
+    <button type="button" data-track="spain" aria-pressed="false">Spain</button>
+  </div>
+  <label class="pick"><span class="vh">Era</span><select id="era"><option value="">Every era</option></select></label>
+  <label class="pick"><span class="vh">Topic</span><select id="theme"><option value="">Every topic</option></select></label>
+  <button type="button" class="plain" id="openCompare">Compare</button>
+  <button type="button" class="plain" id="openAbout">About</button>
+</nav>
+
+<main id="timeline" tabindex="-1">
+  <aside class="stage" aria-label="Map for the event on screen">
+    <canvas id="stageMap" aria-hidden="true"></canvas>
+    <p class="stage-date" id="stageDate"></p>
+    <p class="stage-title" id="stageTitle"></p>
+    <p class="stage-place" id="stagePlace"></p>
+    <p class="stage-key" id="stageKey"></p>
+  </aside>
+  <section class="track" aria-label="Events">
+    <div class="heads" aria-hidden="true"><span class="pt">Portugal</span><span class="es">Spain</span></div>
+    <p class="count" id="count" role="status"></p>
+    <ol id="list"></ol>
+    <noscript><p>This timeline needs JavaScript to draw its events and maps.</p></noscript>
+  </section>
+</main>
+
+<div class="scrub" id="scrub" aria-label="Jump through time">
+  <div class="scrub-now">
+    <button type="button" id="prev" aria-label="Previous event">←</button>
+    <p id="now"></p>
+    <p class="scrub-key" id="scrubKey"><span class="in">led here</span><span class="out">led on to</span></p>
+    <button type="button" id="next" aria-label="Next event">→</button>
+  </div>
+  <div class="rail">
+    <svg id="arcs" aria-hidden="true"></svg>
+    <input id="pos" type="range" min="0" value="0" step="1" aria-label="Event">
+    <div class="eras" id="eras"></div>
+  </div>
+</div>
+
+<dialog id="detail" aria-labelledby="dTitle"></dialog>
+<dialog id="compare" class="wide" aria-labelledby="cTitle"></dialog>
+<dialog id="about" class="wide" aria-labelledby="aTitle"></dialog>
+
+<script src="vendor/d3-geo.min.js"></script>
+<script src="data/basemap.js"></script>
+<script src="data/plates.js"></script>
+<script src="data/events.js"></script>
+<script src="data/credits.js"></script>
+<script src="globe.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
